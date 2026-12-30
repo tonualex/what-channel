@@ -1,7 +1,7 @@
 // Rebuilds fixtures.json with the next 60 days. Run: node build.mjs [YYYY-MM-DD]
 // Fixtures and US channels come from ESPN's public scoreboards; channels.json holds rights by country; overrides.json holds per-match picks.
 import {readFileSync as rd,writeFileSync} from 'node:fs';import {execFile} from 'node:child_process';import {promisify} from 'node:util';
-import {guide} from './india.mjs';
+import {guide} from './india.mjs';import {guide as ukGuide} from './uk.mjs';
 const run=promisify(execFile),J=f=>JSON.parse(rd(new URL(f,import.meta.url)));
 const from=process.argv[2]||new Date().toISOString().slice(0,10),days=[...Array(60)].map((_,i)=>new Date(Date.parse(from)+i*864e5).toISOString().slice(0,10));
 const get=async u=>JSON.parse((await run('curl',['-sSf','--compressed','--retry','2','-m','30','https://site.api.espn.com/apis/'+u],{maxBuffer:5e7})).stdout);
@@ -30,6 +30,11 @@ for(const d of cri)for(const s of d.scores||[])for(const e of s.events||[]){cons
 const out=[...rows.values()].sort((a,b)=>a.t<b.t?-1:a.t>b.t?1:0);for(const r of out)for(const k of ['v','r'])if(!r[k])delete r[k];
 const tv_in=await guide();let hits=0;for(const r of out){const g=tv_in(r);if(g){r.ch={...r.ch,IN:g.ch};r.by=g.by;hits++;console.log('  ',r.t,r.h,'v',r.a,'|',g.ch.join(', '),'|',g.by.join(', '))}const j=tv_in.joins(r).filter(x=>!g?.ch.includes(x.n));if(j.length){r.jn=j;console.log('   joins later:',r.h,'v',r.a,JSON.stringify(j))}}
 console.log(hits,'matches with an exact Indian channel');
+// UK: the guide wins over the season's announced picks, unless the two name different broadcasters. Then neither is used.
+{const uk=await ukGuide();let n=0;for(const r of out){const g=uk(r,comps[r.c].n);if(!g.ch.length&&!g.jn.length)continue;const pick=r.ch?.GB,fam=x=>x.split(' ')[0];
+  if(pick&&![...g.ch,...g.jn.map(j=>j.n)].some(c=>pick.some(p=>fam(p)===fam(c)))){console.warn('UK sources disagree:',r.h,'v',r.a,pick.join(),'/',g.ch.join());delete r.ch.GB;continue}
+  if(g.ch.length){r.ch={...r.ch,GB:g.ch};n++}if(g.jn.length)r.gj=g.jn;r.g=1;console.log('   UK',r.t,r.h,'v',r.a,'|',g.ch.join(', '),g.jn.length?JSON.stringify(g.jn):'')}
+console.log(n,'matches with an exact UK channel')}
 for(const k in fix)if(!used.has(k))console.warn('override not matched:',k);
 for(const k in known)if(!comps[k])console.warn('no fixtures for:',k,known[k].n);
 {const s=k=>out.filter(r=>r.c[0]===k).length;if(s('s')<1000||s('c')<50)throw Error(`too few fixtures (football ${s('s')}, cricket ${s('c')}), keeping the old file`)}
