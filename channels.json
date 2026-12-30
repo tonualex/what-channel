@@ -1,0 +1,463 @@
+{
+ "countries": {
+  "IN": "India",
+  "GB": "United Kingdom",
+  "IE": "Ireland",
+  "US": "United States",
+  "CA": "Canada",
+  "PK": "Pakistan",
+  "AU": "Australia",
+  "NZ": "New Zealand",
+  "ZA": "South Africa and sub-Saharan Africa",
+  "ME": "Middle East and North Africa",
+  "DE": "Germany",
+  "FR": "France",
+  "ES": "Spain",
+  "IT": "Italy",
+  "PT": "Portugal",
+  "CH": "Switzerland",
+  "TR": "Turkey",
+  "UA": "Ukraine",
+  "BR": "Brazil",
+  "LA": "South America (outside Brazil)",
+  "JP": "Japan",
+  "VN": "Vietnam"
+ },
+ "comps": {
+  "s700": {
+   "s": "f",
+   "n": "Premier League",
+   "ch": {
+    "GB": [
+     "Sky Sports",
+     "TNT Sports"
+    ],
+    "US": [
+     "NBC",
+     "USA Network",
+     "Peacock"
+    ],
+    "CA": [
+     "Fubo"
+    ],
+    "AU": [
+     "Stan Sport"
+    ],
+    "IN": [
+     "Star Sports Network",
+     "JioHotstar"
+    ],
+    "FR": [
+     "Canal+"
+    ],
+    "DE": [
+     "Sky"
+    ],
+    "IT": [
+     "Sky"
+    ],
+    "ES": [
+     "DAZN"
+    ],
+    "PT": [
+     "DAZN"
+    ],
+    "CH": [
+     "Canal+",
+     "Sky"
+    ],
+    "TR": [
+     "beIN Sports"
+    ],
+    "ME": [
+     "beIN Sports"
+    ],
+    "ZA": [
+     "SuperSport"
+    ],
+    "LA": [
+     "ESPN"
+    ],
+    "BR": [
+     "ESPN"
+    ],
+    "VN": [
+     "FPT Play"
+    ],
+    "UA": [
+     "Setanta Sports"
+    ]
+   }
+  },
+  "s3914": {
+   "s": "f",
+   "n": "EFL Championship",
+   "ch": {}
+  },
+  "s740": {
+   "s": "f",
+   "n": "La Liga",
+   "ch": {
+    "ES": [
+     "Movistar Plus+",
+     "DAZN"
+    ],
+    "US": [
+     "ESPN Select"
+    ],
+    "AU": [
+     "beIN Sports"
+    ],
+    "NZ": [
+     "beIN Sports"
+    ]
+   }
+  },
+  "s720": {
+   "s": "f",
+   "n": "Bundesliga",
+   "ch": {
+    "GB": [
+     "Sky Sports",
+     "Prime Video",
+     "BBC iPlayer"
+    ],
+    "IN": [
+     "ZEE5",
+     "Unite8 Sports"
+    ],
+    "AU": [
+     "beIN Sports"
+    ]
+   }
+  },
+  "s730": {
+   "s": "f",
+   "n": "Serie A",
+   "ch": {
+    "IT": [
+     "DAZN"
+    ],
+    "US": [
+     "Paramount+"
+    ]
+   }
+  },
+  "s710": {
+   "s": "f",
+   "n": "Ligue 1",
+   "ch": {
+    "US": [
+     "beIN Sports"
+    ]
+   }
+  },
+  "s725": {
+   "s": "f",
+   "n": "Eredivisie",
+   "ch": {}
+  },
+  "s715": {
+   "s": "f",
+   "n": "Primeira Liga",
+   "ch": {}
+  },
+  "s775": {
+   "s": "f",
+   "n": "Champions League",
+   "ch": {
+    "GB": [
+     "TNT Sports",
+     "Prime Video"
+    ],
+    "IE": [
+     "RTÉ",
+     "Virgin Media",
+     "Premier Sports"
+    ],
+    "US": [
+     "Paramount+",
+     "TUDN",
+     "DAZN"
+    ],
+    "CA": [
+     "DAZN",
+     "OneSoccer"
+    ],
+    "AU": [
+     "Stan Sport"
+    ],
+    "DE": [
+     "DAZN",
+     "Prime Video",
+     "ZDF"
+    ],
+    "FR": [
+     "Canal+"
+    ],
+    "IT": [
+     "Sky",
+     "Prime Video"
+    ],
+    "JP": [
+     "WOWOW"
+    ]
+   }
+  },
+  "c24198": {
+   "s": "c",
+   "n": "England in South Africa",
+   "ch": {
+    "GB": [
+     "Sky Sports Cricket"
+    ],
+    "IE": [
+     "Sky Sports Cricket"
+    ],
+    "IN": [
+     "FanCode"
+    ]
+   }
+  },
+  "c24283": {
+   "s": "c",
+   "n": "Zimbabwe in India",
+   "ch": {
+    "IN": [
+     "Star Sports Network",
+     "JioHotstar"
+    ]
+   }
+  },
+  "c24270": {
+   "s": "c",
+   "n": "New Zealand in Australia",
+   "ch": {
+    "AU": [
+     "Foxtel",
+     "Kayo Sports"
+    ],
+    "NZ": [
+     "Sky Sport"
+    ]
+   }
+  },
+  "c24281": {
+   "s": "c",
+   "n": "Australia in India",
+   "ch": {
+    "IN": [
+     "Star Sports Network",
+     "JioHotstar"
+    ]
+   }
+  },
+  "c24462": {
+   "s": "c",
+   "n": "Sri Lanka in New Zealand",
+   "ch": {
+    "NZ": [
+     "Sky Sport"
+    ]
+   }
+  },
+  "c8044": {
+   "s": "c",
+   "n": "Big Bash League",
+   "ch": {
+    "AU": [
+     "Fox Cricket",
+     "Seven / 7plus",
+     "Kayo Sports"
+    ],
+    "GB": [
+     "Sky Sports"
+    ],
+    "IN": [
+     "Eurosport",
+     "FanCode"
+    ],
+    "NZ": [
+     "Sky Sport"
+    ],
+    "ZA": [
+     "SuperSport"
+    ],
+    "US": [
+     "Willow"
+    ],
+    "CA": [
+     "Willow"
+    ]
+   }
+  },
+  "c21275": {
+   "s": "c",
+   "n": "SA20",
+   "ch": {
+    "ZA": [
+     "SuperSport"
+    ]
+   }
+  },
+  "s776": {
+   "s": "f",
+   "n": "Europa League",
+   "ch": {
+    "GB": [
+     "TNT Sports"
+    ],
+    "US": [
+     "Paramount+"
+    ]
+   }
+  },
+  "s3918": {
+   "s": "f",
+   "n": "FA Cup",
+   "ch": {
+    "GB": [
+     "TNT Sports",
+     "HBO Max",
+     "BBC"
+    ],
+    "US": [
+     "ESPN Select"
+    ]
+   }
+  },
+  "s3920": {
+   "s": "f",
+   "n": "Carabao Cup",
+   "ch": {
+    "GB": [
+     "Sky Sports"
+    ],
+    "US": [
+     "Paramount+"
+    ]
+   }
+  },
+  "s8097": {
+   "s": "f",
+   "n": "Women's Super League",
+   "ch": {
+    "GB": [
+     "Sky Sports",
+     "BBC"
+    ],
+    "US": [
+     "CBS Sports"
+    ]
+   }
+  },
+  "s735": {
+   "s": "f",
+   "n": "Scottish Premiership",
+   "ch": {
+    "GB": [
+     "Sky Sports",
+     "Premier Sports"
+    ]
+   }
+  },
+  "s770": {
+   "s": "f",
+   "n": "MLS",
+   "ch": {
+    "US": [
+     "Apple TV"
+    ]
+   }
+  },
+  "s760": {
+   "s": "f",
+   "n": "Liga MX",
+   "ch": {}
+  },
+  "s20219": {
+   "s": "f",
+   "n": "AFC Asian Cup",
+   "ch": {}
+  },
+  "s21231": {
+   "s": "f",
+   "n": "Saudi Pro League",
+   "ch": {}
+  },
+  "s8316": {
+   "s": "f",
+   "n": "Indian Super League",
+   "ch": {}
+  },
+  "s3906": {
+   "s": "f",
+   "n": "A-League Men",
+   "ch": {}
+  },
+  "s783": {
+   "s": "f",
+   "n": "Copa Libertadores",
+   "ch": {}
+  },
+  "s3951": {
+   "s": "f",
+   "n": "Copa del Rey",
+   "ch": {}
+  },
+  "s3956": {
+   "s": "f",
+   "n": "Coppa Italia",
+   "ch": {}
+  },
+  "s3954": {
+   "s": "f",
+   "n": "DFB-Pokal",
+   "ch": {}
+  },
+  "s3952": {
+   "s": "f",
+   "n": "Coupe de France",
+   "ch": {}
+  },
+  "s19483": {
+   "s": "f",
+   "n": "Women's Champions League",
+   "ch": {}
+  },
+  "c21282": {
+   "s": "c",
+   "n": "Women's Premier League",
+   "ch": {
+    "IN": [
+     "Star Sports Network",
+     "JioHotstar"
+    ]
+   }
+  },
+  "c24897": {
+   "s": "c",
+   "n": "Ireland in Pakistan",
+   "ch": {
+    "PK": [
+     "PTV"
+    ]
+   }
+  },
+  "c19430": {
+   "s": "c",
+   "n": "World Test Championship (Bangladesh v England)",
+   "ch": {}
+  },
+  "c8654": {
+   "s": "c",
+   "n": "New Zealand Super Smash",
+   "ch": {}
+  },
+  "c21049": {
+   "s": "c",
+   "n": "ICC Women's Under-19 T20 World Cup",
+   "ch": {}
+  }
+ }
+}

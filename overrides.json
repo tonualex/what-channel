@@ -1,0 +1,103 @@
+{
+ "s700|Leeds United|Everton": {
+  "GB": [
+   "Sky Sports"
+  ]
+ },
+ "s700|Brighton & Hove Albion|Manchester United": {
+  "GB": [
+   "TNT Sports"
+  ]
+ },
+ "s700|Brighton & Hove Albion|Manchester City": {
+  "GB": [
+   "TNT Sports"
+  ]
+ },
+ "s700|Arsenal|Newcastle United": {
+  "GB": [
+   "Sky Sports"
+  ]
+ },
+ "s700|Liverpool|Everton": {
+  "GB": [
+   "TNT Sports"
+  ]
+ },
+ "s700|Manchester City|Arsenal": {
+  "GB": [
+   "Sky Sports"
+  ]
+ },
+ "s700|Manchester United|Liverpool": {
+  "GB": [
+   "Sky Sports"
+  ]
+ },
+ "s700|AFC Bournemouth|Ipswich Town": {
+  "GB": [
+   "Sky Sports"
+  ]
+ },
+ "s700|Coventry City|Everton": {
+  "GB": [
+   "TNT Sports"
+  ]
+ },
+ "s730|Cagliari|Genoa": {
+  "IT": [
+   "DAZN"
+  ]
+ },
+ "s730|Fiorentina|Lazio": {
+  "IT": [
+   "DAZN"
+  ]
+ },
+ "s730|Torino|Venezia": {
+  "IT": [
+   "DAZN",
+   "Sky",
+   "NOW"
+  ]
+ },
+ "s730|AS Roma|Frosinone": {
+  "IT": [
+   "DAZN"
+  ]
+ },
+ "s730|Monza|AC Milan": {
+  "IT": [
+   "DAZN",
+   "Sky",
+   "NOW"
+  ]
+ },
+ "s730|Internazionale|Sassuolo": {
+  "IT": [
+   "DAZN"
+  ]
+ },
+ "s730|Como|Lecce": {
+  "IT": [
+   "DAZN"
+  ]
+ },
+ "s730|Udinese|Atalanta": {
+  "IT": [
+   "DAZN"
+  ]
+ },
+ "s730|Parma|Napoli": {
+  "IT": [
+   "DAZN",
+   "Sky",
+   "NOW"
+  ]
+ },
+ "s730|Bologna|Juventus": {
+  "IT": [
+   "DAZN"
+  ]
+ }
+}

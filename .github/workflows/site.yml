@@ -1,0 +1,41 @@
+name: Refresh and deploy
+on:
+  schedule:
+    - cron: '17 13 * * *' # 6:47 pm India time
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: site
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # A failed update stops here, so the last good page stays online.
+      - name: Update the listings
+        if: github.event_name != 'push'
+        run: node build.mjs || (sleep 180 && node build.mjs)
+      - name: Save the listings
+        if: github.event_name != 'push'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add fixtures.json
+          git diff --cached --quiet || (git commit -m 'Refresh listings' && git push)
+      - run: mkdir _site && cp index.html channels.json fixtures.json _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+      - id: deploy
+        uses: actions/deploy-pages@v4
