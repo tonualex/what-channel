@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Movie List</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Add your name, pay by Bizum, and mark it as paid.">
+<meta property="og:title" content="Movie List"><meta property="og:description" content="Add your name, pay by Bizum, and mark it as paid."><meta property="og:type" content="website"><meta property="og:image" content="https://tonualex.github.io/movie-list/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffc21a">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Saira;font-weight:400 600;font-display:swap;src:url(fonts/saira-latin.woff2) format('woff2')}
+@font-face{font-family:'Saira Condensed';font-weight:800;font-display:swap;src:url(fonts/saira-condensed-800-latin.woff2) format('woff2')}
+:root{color-scheme:light dark;--bg:#fff;--ink:#21143a;--soft:#665c78;--line:#ded9e6;--field:#fff;--panel:#f4f1f8;--sun:#ffc21a;--on-sun:#21143a;--btn:#21143a;--on-btn:#fff;--ok:#08703c;--due:#b3261e}
+@media (prefers-color-scheme:dark){:root{--bg:#160e27;--ink:#f3eefb;--soft:#b3a8c6;--line:#3d3156;--field:#20163a;--panel:#20163a;--btn:#ffc21a;--on-btn:#21143a;--ok:#5fd896;--due:#ff9d94}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.45 Saira,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:600px;margin:0 auto;padding:0 18px}
+main{padding-bottom:64px!important}
+h1,h2,.big{font-family:'Saira Condensed','Arial Narrow',sans-serif;font-weight:800;line-height:1;margin:0;overflow-wrap:anywhere}
+h1{font-size:clamp(44px,14vw,84px);line-height:.92;text-wrap:balance}
+h2{font-size:28px}
+p{margin:0}
+header{background:var(--sun);color:var(--on-sun);padding:22px 0 24px}
+header .facts{margin-top:18px;display:grid;gap:2px;font-weight:500}
+header .facts b{font-weight:600}
+header .note{margin-top:12px}
+header a{color:inherit}
+section{padding-top:30px}
+.soft{color:var(--soft);font-size:15px}
+.stack{display:grid;gap:14px;margin-top:14px}
+label{display:grid;gap:5px;font-weight:500;font-size:15px}
+input,textarea,select{font:inherit;font-size:17px;color:var(--ink);background:var(--field);border:1.5px solid var(--soft);border-radius:8px;padding:11px 12px;width:100%;min-width:0;min-height:48px}
+textarea{resize:vertical;min-height:130px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button,.btn{font:inherit;font-weight:600;color:var(--ink);background:none;border:1.5px solid var(--ink);border-radius:8px;min-height:48px;padding:10px 16px;cursor:pointer;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.main{background:var(--btn);border-color:var(--btn);color:var(--on-btn);width:100%;font-size:18px;min-height:54px}
+.small{min-height:44px;padding:6px 12px;font-size:15px;white-space:nowrap}
+.link{border:0;padding:0;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+button[disabled]{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #7c4dff;outline-offset:2px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.step{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.step>span{flex:1;min-width:0;overflow-wrap:anywhere}
+.step small{display:block;color:var(--soft);font-size:14px}
+.step b{font-weight:600;font-size:19px;font-variant-numeric:tabular-nums}
+.counter{display:grid;grid-template-columns:54px 1fr 54px;align-items:center;border:1.5px solid var(--soft);border-radius:8px;background:var(--field)}
+.counter button{border:0;font-size:26px;padding:0;min-height:50px}
+.counter output{text-align:center;font-weight:600}
+.panel{background:var(--panel);border-radius:12px;padding:18px}
+.panel+.panel{margin-top:12px}
+.money{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.money .big{font-size:34px;font-variant-numeric:tabular-nums}
+ol{list-style:none;margin:12px 0 0;padding:0}
+li{display:flex;align-items:center;gap:10px;min-height:52px;padding:4px 0;border-bottom:1px solid var(--line)}
+li .n{width:26px;color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums;flex:none}
+li .who{flex:1;min-width:0;overflow-wrap:anywhere}
+li .who b{font-weight:600}
+li .st{font-size:15px;text-align:right;flex:none}
+.ok{color:var(--ok);font-weight:600}.due{color:var(--due);font-weight:500}
+.err{color:var(--due);font-weight:500}
+.err:empty{display:none}
+.practice{background:var(--ink);color:var(--bg);font-size:15px;padding:9px 0}
+dialog{border:0;border-radius:14px;background:var(--bg);color:var(--ink);padding:20px;width:min(440px,calc(100vw - 32px))}
+dialog::backdrop{background:#0009}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:8px;font-weight:500;max-width:calc(100vw - 32px);z-index:9}
+#toast:empty{display:none}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
+</style></head>
+<body>
+<div class="practice" id="practice" hidden><div class="wrap">Practice mode. Lists are saved on this phone only, so nobody else can see them yet.</div></div>
+<div id="app"><header><div class="wrap"><h1>Movie List</h1></div></header></div>
+<div id="toast" role="status"></div>
+<dialog id="dlg"></dialog>
+<script src="whatsapp.js"></script>
+<script>
+// The web app address from Google Apps Script (README.md). Empty means practice mode.
+const API = '';
+
+const app = document.getElementById('app'), dlg = document.getElementById('dlg'), toastEl = document.getElementById('toast');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const $ = (s, el = app) => el.querySelector(s);
+
+// Some in-app browsers block storage. The page still works, until it is closed.
+const memory = {};
+const load = (k, d) => { try { const v = localStorage.getItem('movies.' + k); return v ? JSON.parse(v) : d; } catch { return k in memory ? memory[k] : d; } };
+const save = (k, v) => { memory[k] = v; try { localStorage.setItem('movies.' + k, JSON.stringify(v)); } catch {} };
+let device = load('device', '');
+if (!device) { device = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join(''); save('device', device); }
+
+let toastTimer;
+function toast(text) { toastEl.textContent = text; clearTimeout(toastTimer); toastTimer = setTimeout(() => { toastEl.textContent = ''; }, 3500); }
+async function copy(text, done) {
+  try { await navigator.clipboard.writeText(text); }
+  catch {
+    const t = document.createElement('textarea'); t.value = text; (dlg.open ? dlg : document.body).append(t); t.select();
+    const ok = document.execCommand('copy'); t.remove();
+    if (!ok) return toast('Could not copy. Press and hold the text instead.');
+  }
+  toast(done);
+}
+
+// ---- Talking to the backend ----
+let practiceReady;
+function practiceCall(req) {
+  practiceReady ||= new Promise((ok, no) => {
+    if (typeof handle === 'function') return ok();
+    const s = document.createElement('script'); s.src = 'backend.js'; s.onload = ok; s.onerror = no; document.head.append(s);
+  });
+  return practiceReady.then(() => {
+    const db = load('practice', { movies: [], people: [] }), keep = fn => x => { fn(x); save('practice', db); };
+    const put = (list, x) => { list[list.findIndex(y => y.id === x.id)] = x; };
+    try {
+      return handle(req, {
+        movie: id => db.movies.find(m => m.id === id), people: id => db.people.filter(p => p.movie === id),
+        addMovie: keep(m => db.movies.push(m)), saveMovie: keep(m => put(db.movies, m)),
+        addPeople: keep(l => db.people.push(...l)), savePerson: keep(p => put(db.people, p)),
+        removePerson: keep(p => { db.people = db.people.filter(x => x.id !== p.id); }),
+      });
+    } catch (e) { return { error: e.message }; }
+  });
+}
+async function call(req) {
+  let res;
+  if (!API) res = await practiceCall({ ...req, device });
+  else {
+    try {
+      // Plain text avoids a preflight request, which Apps Script cannot answer.
+      const r = await fetch(API, { method: 'POST', body: JSON.stringify({ ...req, device }), headers: { 'Content-Type': 'text/plain' }, signal: AbortSignal.timeout ? AbortSignal.timeout(40000) : undefined });
+      res = await r.json();
+    } catch { throw new Error('Could not connect. Check your internet and try again.'); }
+  }
+  if (res.error) throw new Error(res.error);
+  return res;
+}
+// Runs one save: locks the button, shows a problem next to it.
+async function run(btn, fn) {
+  if (btn.disabled) return;
+  const box = btn.closest('form,.panel,dialog')?.querySelector('.err');
+  if (box) box.textContent = '';
+  btn.disabled = true;
+  try { await fn(); } catch (e) { box ? box.textContent = e.message : toast(e.message); } finally { btn.disabled = false; }
+}
+
+// ---- Pages ----
+let id = '', key = '', data = null, version = 0, addMore = false;
+const linkFor = (i, k) => location.href.split('#')[0] + '#' + i + (k ? '.' + k : '');
+const remember = () => {
+  const seen = load('seen', []).filter(s => s.id !== id);
+  seen.unshift({ id, key, title: data.movie.title, date: data.movie.date });
+  save('seen', seen.slice(0, 30));
+};
+
+function route() {
+  if (dlg.open) dlg.close();
+  const [i, k] = location.hash.slice(1).split('.');
+  version++; data = null; addMore = false; id = i || '';
+  if (!id) return home();
+  key = k || load('seen', []).find(s => s.id === id)?.key || '';
+  // Take the private key out of the address bar, so it isn't shared by accident.
+  if (k) history.replaceState(null, '', '#' + id);
+  app.innerHTML = '<header><div class="wrap"><h1>Movie List</h1></div></header><main class="wrap"><section><p id="loading">Opening the list…</p></section></main>';
+  refresh(true);
+}
+
+async function refresh(first) {
+  const v = version, i = id;
+  try {
+    const d = await call({ action: 'get', id: i, key });
+    if (v === version) show(d);
+  } catch (e) {
+    if (v !== version || !first) return;
+    $('#loading').innerHTML = `<span class="err">${esc(e.message)}</span><br><button class="small" style="margin-top:14px">Try again</button>`;
+    $('#loading button').onclick = route;
+  }
+}
+// Each save bumps the version, so an older refresh can't overwrite newer data.
+async function act(req) {
+  const i = id;
+  version++;
+  const d = await call({ ...req, id: i, key });
+  if (i !== id) return;
+  version++;
+  show(d);
+}
+
+const FORM = m => `
+  <label>Movie<input name="title" required maxlength="80" value="${esc(m.title || '')}"></label>
+  <div class="two"><label>Date<input name="date" type="date" required value="${esc(m.date || '')}"></label>
+  <label>Time<input name="time" type="time" required value="${esc(m.time || '')}"></label></div>
+  <label>Theatre<input name="theatre" required maxlength="80" value="${esc(m.theatre || '')}"></label>
+  <div class="two"><label>Price per person (€)<input name="price" inputmode="decimal" required value="${m.price ?? ''}"></label>
+  <label>Seats (optional)<input name="seats" inputmode="numeric" placeholder="No limit" value="${m.seats || ''}"></label></div>
+  <label>Bizum number<input name="bizum" type="tel" required value="${esc(m.bizum || '')}"></label>
+  <label>Bizum goes to (optional)<input name="organiser" maxlength="40" placeholder="Organiser’s name" value="${esc(m.organiser || '')}"></label>
+  <label>Note for everyone (optional)<input name="note" maxlength="300" value="${esc(m.note || '')}"></label>`;
+const readForm = f => { const m = Object.fromEntries(new FormData(f)); m.price = m.price.trim() ? Number(m.price.replace(',', '.').replace('€', '')) : NaN; return m; };
+
+function home() {
+  document.title = 'Movie List';
+  const today = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
+  const seen = load('seen', []).filter(s => s.date >= today);
+  app.innerHTML = `<header><div class="wrap"><h1>Movie List</h1><p class="facts">One link for the group. Everyone adds their own name and marks when they’ve paid.</p></div></header>
+  <main class="wrap">
+  ${seen.length ? `<section><h2>Your movies</h2><ol>${seen.map(s => `<li><a class="who" style="color:inherit" href="#${esc(s.id)}"><b>${esc(s.title)}</b></a><span class="st soft">${esc(niceDate(s.date))}${s.key ? '<br>You organise' : ''}</span></li>`).join('')}</ol></section>` : ''}
+  <section><h2>New movie</h2>
+    <details id="paste"><summary>Fill in from a WhatsApp message</summary><div class="stack" style="margin-top:4px">
+      <label>Paste the message, with the list of names if you have one<textarea id="msg"></textarea></label>
+      <button class="small" id="read" type="button">Fill in the form</button></div></details>
+    <form class="stack" novalidate><div class="stack" id="fields" style="margin:0">${FORM({})}</div>
+      <p id="found" hidden></p>
+      <label id="code" hidden>Organiser code<input name="code" autocomplete="off"></label>
+      <p class="err" role="alert"></p><button class="main">Create the list</button></form></section></main>`;
+  let people = [];
+  $('#read').onclick = () => {
+    const r = readMessage($('#msg').value);
+    if (!Object.keys(r.movie).length && !r.people.length) return toast('No movie details found in that text.');
+    const typed = readForm($('form'));
+    for (const k in typed) if (!(k in r.movie) && typed[k]) r.movie[k] = typed[k];
+    $('#fields').innerHTML = FORM(r.movie);
+    people = r.people;
+    const n = people.length, paid = people.filter(p => p.paid);
+    $('#found').hidden = !n;
+    $('#found').innerHTML = `<b>${n} ${n === 1 ? 'name' : 'names'}, ${headcount(people)} people</b> will be added. ${headcount(paid)} already marked as paid. <button type="button" class="link" id="drop">Don’t add them</button>`;
+    if (n) $('#drop').onclick = () => { people = []; $('#found').hidden = true; };
+    $('#paste').open = false;
+    $('#fields').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  $('form').onsubmit = e => {
+    e.preventDefault();
+    run($('form .main'), async () => {
+      const { code, ...movie } = readForm(e.target);
+      const d = await call({ action: 'create', movie, people, code });
+      if (d.needCode) { $('#code').hidden = false; $('#code input').focus(); throw new Error(d.wrong ? 'That organiser code is not right.' : 'Enter the organiser code to create a list.'); }
+      id = d.movie.id; key = d.key; data = d; remember();
+      location.hash = id;
+      scrollTo(0, 0);
+    });
+  };
+}
+
+function show(d) {
+  const fresh = !data;
+  data = d; remember();
+  const m = d.movie;
+  document.title = m.title + ' · Movie List';
+  if (fresh) app.innerHTML = '<header></header><main class="wrap">' + (d.admin ? '<section id="org"></section><section id="you"></section>' : '<section id="you"></section><section id="org" hidden></section>') + '<section id="list"></section></main>';
+  $('header').innerHTML = `<div class="wrap"><h1>${esc(m.title)}</h1><div class="facts"><span><b>${esc(niceDate(m.date))}</b>, ${esc(niceTime(m.time))}</span><span>${esc(m.theatre)}</span><span>${money(m.price)} per person</span></div>${m.note ? `<p class="note">${esc(m.note)}</p>` : ''}</div>`;
+  paint('#org', orgHtml(), bindOrg);
+  paint('#you', youHtml(), bindYou);
+  paint('#list', listHtml(), bindList);
+}
+// Leaves a section alone when nothing in it changed, so typing isn't lost.
+const painted = new WeakMap();
+function paint(sel, html, bind) {
+  const el = $(sel);
+  if (painted.get(el) === html) return;
+  painted.set(el, html);
+  el.hidden = !html; el.innerHTML = html;
+  if (html) bind(el);
+}
+
+const counter = n => `<div class="counter"><button type="button" data-by="-1" aria-label="One less">−</button><output data-n="${n}"></output><button type="button" data-by="1" aria-label="One more">+</button></div>`;
+function bindCounter(el, changed) {
+  const out = $('output', el), set = n => { out.dataset.n = n; out.textContent = n === 1 ? '1, just me' : n + ' people'; changed?.(n); };
+  el.querySelectorAll('[data-by]').forEach(b => { b.onclick = () => set(Math.min(20, Math.max(1, +out.dataset.n + +b.dataset.by))); });
+  set(+out.dataset.n);
+  return () => +out.dataset.n;
+}
+
+function youHtml() {
+  const { movie: m, people, admin } = data, mine = people.filter(p => p.mine);
+  const left = m.seats ? m.seats - headcount(people) : Infinity;
+  let h = mine.map(p => {
+    const due = (p.size - p.paid) * m.price, ref = p.name + ' ' + p.size;
+    const change = `<button class="link" data-edit="${esc(p.id)}">Change</button>`;
+    if (p.received >= p.size) return `<div class="panel"><h2>${esc(p.name)}${plus(p)}</h2><p class="ok" style="margin-top:8px">✅ Payment received. See you there!</p>${change}</div>`;
+    if (isPaid(p)) return `<div class="panel"><h2>${esc(p.name)}${plus(p)}</h2><p style="margin-top:8px"><span class="ok">✅ You marked this as paid.</span> The organiser will check it.</p><div class="row" style="gap:20px">${change}<button class="link" data-unpaid="${esc(p.id)}">I haven’t paid</button></div><p class="err" role="alert"></p></div>`;
+    return `<div class="panel"><h2>${esc(p.name)}${plus(p)}, you’re on the list</h2><div class="stack">
+      <div class="step"><span><small>Send by Bizum</small><b>${money(due)}</b></span></div>
+      <div class="step"><span><small>To${m.organiser ? ' ' + esc(m.organiser) : ''}</small><b>${esc(m.bizum)}</b></span><button class="small" data-copy="${esc(m.bizum)}">Copy number</button></div>
+      <div class="step"><span><small>Write this in the Bizum message</small><b>${esc(ref)}</b></span><button class="small" data-copy="${esc(ref)}">Copy text</button></div>
+      <p class="err" role="alert"></p><button class="main" data-paid="${esc(p.id)}">I’ve paid ${money(due)}</button></div>${change}</div>`;
+  }).join('');
+  if (m.closed) return h || (admin ? '' : '<h2>The list is closed</h2><p class="stack">Message the organiser if you still want to come.</p>');
+  if (left < 1) return h || (admin ? '' : '<h2>All seats are taken</h2><p class="stack">Message the organiser if you still want to come.</p>');
+  if ((mine.length || admin) && !addMore) return h + `<button class="link" id="more">${mine.length ? 'Add someone else' : 'Add a name'}</button>`;
+  return h + `<form class="stack"><h2>${mine.length || admin ? 'Add a name' : 'I’m coming'}</h2>
+    <label>Name<input name="name" required maxlength="40" autocomplete="${mine.length || admin ? 'off' : 'name'}"></label>
+    <div><div style="font-weight:500;font-size:15px;margin-bottom:5px">How many people, with you?</div>${counter(1)}</div>
+    ${left < 21 ? `<p class="soft">${left} ${left === 1 ? 'seat' : 'seats'} left</p>` : ''}
+    <p class="err" role="alert"></p><button class="main"></button></form>`;
+}
+function bindYou(el) {
+  el.querySelectorAll('[data-copy]').forEach(b => { b.onclick = () => copy(b.dataset.copy, 'Copied ' + b.dataset.copy); });
+  el.querySelectorAll('[data-edit]').forEach(b => { b.onclick = () => editPerson(b.dataset.edit); });
+  el.querySelectorAll('[data-paid]').forEach(b => { b.onclick = () => run(b, () => act({ action: 'update', person: b.dataset.paid, paid: true })); });
+  el.querySelectorAll('[data-unpaid]').forEach(b => { b.onclick = () => run(b, () => act({ action: 'update', person: b.dataset.unpaid, paid: false })); });
+  if ($('#more', el)) $('#more', el).onclick = () => { addMore = true; show(data); $('#you input').focus(); };
+  const f = $('form', el);
+  if (!f) return;
+  const btn = $('.main', f), size = bindCounter(f, n => { btn.textContent = `Add to the list, ${money(n * data.movie.price)}`; });
+  f.onsubmit = e => {
+    e.preventDefault();
+    const name = f.elements.name.value.trim(), same = data.people.find(p => p.name.toLowerCase() === name.toLowerCase());
+    if (same && !same.mine && !confirm(`${same.name}${plus(same)} is already on the list. Add another ${name}?`)) return;
+    run(btn, async () => {
+      const forOther = data.admin && !data.people.some(p => p.mine);
+      addMore = false;
+      try { await act({ action: 'join', name, size: size(), forOther }); } catch (err) { addMore = true; throw err; }
+      if (!data.people.some(p => p.mine)) toast(name + ' is on the list');
+      else $('#you').scrollIntoView({ block: 'start' });
+    });
+  };
+}
+
+function orgHtml() {
+  if (!data.admin) return '';
+  const { movie: m, people } = data, sum = f => people.reduce((n, p) => n + f(p), 0) * m.price;
+  return `<h2>You organise this</h2><div class="stack">
+    <div class="panel"><div class="money"><div><div class="big">${money(sum(p => p.received))}</div><span class="soft">received</span></div><div><div class="big">${money(sum(p => p.paid - p.received))}</div><span class="soft">to check</span></div><div><div class="big">${money(sum(p => p.size - p.paid))}</div><span class="soft">not paid</span></div></div></div>
+    <a class="btn main" id="invite" target="_blank" rel="noopener">Send the link on WhatsApp</a>
+    <div class="row"><button class="small" id="copylist">Copy the list</button>${people.some(p => !isPaid(p)) ? '<button class="small" id="remind">Copy a reminder</button>' : ''}<button class="small" id="details">Edit details</button><button class="small" id="close">${m.closed ? 'Open the list' : 'Close the list'}</button></div>
+    <div><button class="link" id="keylink">Copy the private organiser link</button><p class="soft">Opens these controls on another phone. Only give it to people who help you organise.</p></div></div>`;
+}
+function bindOrg(el) {
+  const m = data.movie, link = linkFor(id);
+  $('#invite', el).href = 'https://wa.me/?text=' + encodeURIComponent(inviteMessage(m, link));
+  $('#copylist', el).onclick = () => copy(listMessage(data.movie, data.people, link), 'List copied. Paste it in WhatsApp.');
+  if ($('#remind', el)) $('#remind', el).onclick = () => copy(reminderMessage(data.movie, data.people, link), 'Reminder copied. Paste it in WhatsApp.');
+  $('#keylink', el).onclick = () => copy(linkFor(id, key), 'Private link copied. Don’t post it in the group.');
+  $('#close', el).onclick = e => run(e.target, () => act({ action: 'edit', closed: !data.movie.closed }));
+  $('#details', el).onclick = () => {
+    dlg.innerHTML = `<form class="stack" style="margin:0" novalidate><h2>Edit details</h2>${FORM(data.movie)}<p class="err" role="alert"></p><button class="main">Save</button><button type="button" class="link" data-x>Cancel</button></form>`;
+    openDialog(() => act({ action: 'edit', movie: readForm($('form', dlg)) }));
+  };
+}
+
+function listHtml() {
+  const { movie: m, people, admin } = data;
+  const haveMine = people.some(p => p.mine);
+  const paid = people.reduce((n, p) => n + p.paid, 0), total = headcount(people);
+  return `<h2>${total} ${total === 1 ? 'person' : 'people'} coming</h2><p class="soft" style="margin-top:6px">${people.length ? `${paid} paid${m.seats ? `, ${Math.max(0, m.seats - total)} seats left` : ''}` : 'No names yet.'}</p>
+  ${people.some(p => p.free) && !haveMine && !admin ? '<p style="margin-top:10px">Already on the list? Tap “That’s me” next to your name.</p>' : ''}
+  <ol>${people.map((p, i) => {
+    const got = p.received >= p.size;
+    let st = got ? '<span class="ok">✅ Received</span>' : isPaid(p) ? '<span class="ok">✅ Paid</span>' : `<span class="due">${p.paid ? 'Owes ' + money((p.size - p.paid) * m.price) : 'Not paid'}</span>`;
+    let b = '';
+    if (admin) b = (!got && isPaid(p) ? `<button class="small" data-got="${esc(p.id)}" aria-label="Money received from ${esc(p.name)}">Got it</button>` : '') + `<button class="link" data-edit="${esc(p.id)}" aria-label="Edit ${esc(p.name)}">Edit</button>`;
+    else if (p.free && !haveMine) b = `<button class="small" data-me="${esc(p.id)}">That’s me</button>`;
+    return `<li><span class="n">${i + 1}</span><span class="who"><b>${esc(p.name)}</b>${plus(p)}${p.mine ? ' <span class="soft">(you)</span>' : ''}${admin ? '<br><small>' + st + '</small>' : ''}</span>${admin ? '' : `<span class="st">${st}</span>`}${b}</li>`;
+  }).join('')}</ol>`;
+}
+function bindList(el) {
+  el.querySelectorAll('[data-got]').forEach(b => { b.onclick = () => run(b, () => act({ action: 'update', person: b.dataset.got, received: true })); });
+  el.querySelectorAll('[data-edit]').forEach(b => { b.onclick = () => editPerson(b.dataset.edit); });
+  el.querySelectorAll('[data-me]').forEach(b => { b.onclick = () => {
+    const p = data.people.find(x => x.id === b.dataset.me);
+    if (confirm(`Are you ${p.name}${plus(p)}?`)) run(b, async () => { await act({ action: 'claim', person: p.id }); $('#you').scrollIntoView({ block: 'start' }); });
+  }; });
+}
+
+function editPerson(pid) {
+  const p = data.people.find(x => x.id === pid), admin = data.admin;
+  if (!p) return;
+  const state = p.received >= p.size ? 'received' : isPaid(p) ? 'paid' : 'no';
+  dlg.innerHTML = `<form class="stack" style="margin:0"><h2>${esc(p.name)}</h2><label>Name<input name="name" required maxlength="40" value="${esc(p.name)}"></label>
+    <div><div style="font-weight:500;font-size:15px;margin-bottom:5px">How many people in total?</div>${counter(p.size)}</div>
+    ${admin ? `<label>Payment<select name="state">${[['no', p.paid ? 'Not all paid' : 'Not paid'], ['paid', 'Says it’s paid'], ['received', 'Received']].map(([v, t]) => `<option value="${v}"${v === state ? ' selected' : ''}>${t}</option>`).join('')}</select></label>` : ''}
+    <p class="err" role="alert"></p><button class="main">Save</button><div class="row" style="justify-content:space-between"><button type="button" class="link due" id="rm">Remove from the list</button><button type="button" class="link" data-x>Cancel</button></div></form>`;
+  const size = bindCounter(dlg), f = $('form', dlg);
+  openDialog(() => {
+    const req = { action: 'update', person: pid, name: f.elements.name.value, size: size() }, s = f.elements.state?.value;
+    if (s && s !== state) { req.received = s === 'received'; if (s !== 'received') req.paid = s === 'paid'; }
+    return act(req);
+  });
+  $('#rm', dlg).onclick = e => { if (confirm(`Remove ${p.name}${plus(p)} from the list?`)) run(e.target, async () => { await act({ action: 'remove', person: pid }); dlg.close(); }); };
+}
+function openDialog(onSave) {
+  $('[data-x]', dlg).onclick = () => dlg.close();
+  $('form', dlg).onsubmit = e => { e.preventDefault(); run($('.main', dlg), async () => { await onSave(); dlg.close(); toast('Saved'); }); };
+  dlg.showModal();
+}
+
+document.getElementById('practice').hidden = !!API;
+addEventListener('hashchange', route);
+setInterval(() => { if (data && !document.hidden && !dlg.open) refresh(); }, 45000);
+document.addEventListener('visibilitychange', () => { if (data && !document.hidden && !dlg.open) refresh(); });
+route();
+</script>
+</body></html>
